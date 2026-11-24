@@ -3,9 +3,11 @@ import networkx as nx
 
 class Model:
     def __init__(self):
-        self._nodes = None
-        self._edges = None
+        self._nodes = []
+        self._edges = []
         self.G = nx.Graph()
+
+
 
     def costruisci_grafo(self, threshold):
         """
@@ -14,6 +16,22 @@ class Model:
         """
         # TODO
 
+        self.G.clear()
+        bonifici = DAO.read_nodi_bonifico(threshold)
+        filiali = self.get_all_nodes()
+
+        for filiale in filiali:
+            self.G.add_node(filiale)
+
+        for bonifico in bonifici:
+            u = bonifico['nodo 1']
+            v = bonifico['nodo 2']
+            self.G.add_edge(u,v)
+
+        print(self.G)
+
+
+
     def get_num_edges(self):
         """
         Restituisce il numero di Collegamenti (edges) del grafo
@@ -21,16 +39,27 @@ class Model:
         """
         # TODO
 
-    def get_num_nodes(self):
+        bonifici = DAO.read_nodi_bonifico()
+        return len(bonifici)
+
+
+
+    def get_all_nodes(self):
         """
         Restituisce il numero di Filiali (nodi) del grafo
         :return: numero di nodi del grafo
         """
         # TODO
 
-    def get_all_edges(self):
+        filiali = DAO.read_all_filiali()
+        return filiali
+
+    def get_all_edges(self, threshold):
         """
         Restituisce tutti i Collegamenti (gli edges) con i corrispondenti pesi
         :return: gli edges del grafo con gli attributi (il weight)
         """
         # TODO
+
+
+
